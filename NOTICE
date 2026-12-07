@@ -1,0 +1,12 @@
+darkhole-wfe-estimation
+Copyright 2026 Wonkeun Jo
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+reference/ (model.py, dataset.py, datamodule.py, lightning_module.py) contains the network, photon-noise and
+training modules of the earlier pipeline on which this code is built, by the same author.
+
+Third-party software used at run time keeps its own licence; see README.md, "Licence". In particular, the
+EfficientNetV2-S encoder is initialised from the timm weights tf_efficientnetv2_s.in21k_ft_in1k (Apache-2.0),
+trained on ImageNet, whose terms of access restrict the use of the images to non-commercial research and
+education. No trained weights are distributed with this repository.

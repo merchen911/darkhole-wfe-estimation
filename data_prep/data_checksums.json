@@ -1,0 +1,333 @@
+{
+ "primary/mask.npy": {
+  "dtype": "|b1",
+  "shape": [
+   180,
+   180
+  ],
+  "sha256": "227bdefbd160349e0bc4f21b5f3a5ddd836388be42e5f4fb2339683a02df256f"
+ },
+ "primary/raw_cam.npy": {
+  "dtype": "<f4",
+  "shape": [
+   10000,
+   180,
+   180
+  ],
+  "sha256": "b476627cc35bb7afb4738d814d4bfbaaf3ba53657ab2d690d045e1e494d37cc8"
+ },
+ "primary/raw_mir.npy": {
+  "dtype": "<f4",
+  "shape": [
+   10000,
+   180,
+   180
+  ],
+  "sha256": "159547bc52c6087854956f2f4db467c87113b9d5f0b0488e6d1081e9bb0ccf44"
+ },
+ "primary/sample_raw_cam.npy": {
+  "dtype": "<f4",
+  "shape": [
+   10,
+   180,
+   180
+  ],
+  "sha256": "2a8f91d8e3c1300444a75e0a456b3a27a179151ccc13d98db42aaa94d3d4d5c0"
+ },
+ "primary/sample_raw_mir.npy": {
+  "dtype": "<f4",
+  "shape": [
+   10,
+   180,
+   180
+  ],
+  "sha256": "a65f911131f30510aec692193cc3062024af2adbd17b5fa5faded65b814d83c5"
+ },
+ "data_kasi/g00/coeffs_kasi_opd_m.npy": {
+  "dtype": "<f8",
+  "shape": [
+   10000,
+   30
+  ],
+  "sha256": "8df6c9d06a219e6906181785d42d7a02ae410c20da8cda2882f92b7cd002a1b1"
+ },
+ "data_kasi/g00/mask.npy": {
+  "dtype": "|b1",
+  "shape": [
+   144,
+   144
+  ],
+  "sha256": "88aad8e1641f82eeef9e3a1e7ccf56feb01d850b5b90ca63f4b8dcbce3e0e9dc"
+ },
+ "data_kasi/g00/raw_cam.npy": {
+  "dtype": "<f4",
+  "shape": [
+   10000,
+   144,
+   144
+  ],
+  "sha256": "c5d524c5017c014967e99b29f84eb8da68f9dd5d5dd463c50455bcc8e8e3f644"
+ },
+ "data_kasi/g00/raw_mir.npy": {
+  "dtype": "<f4",
+  "shape": [
+   10000,
+   144,
+   144
+  ],
+  "sha256": "bf7abecd87e8a1a2680265b7dfb7c21059ff04338c9fa31d28223d38426aa1fc"
+ },
+ "data_kasi/g00/source_index.npy": {
+  "dtype": "<i8",
+  "shape": [
+   10000
+  ],
+  "sha256": "a705623d3c786fc141ac0d81a2453faf2dc4c1b7a85eb4e075a9a73d8f55f4a1"
+ },
+ "data_kasi/g02/coeffs_kasi_opd_m.npy": {
+  "dtype": "<f8",
+  "shape": [
+   10000,
+   30
+  ],
+  "sha256": "8d6c8d09cc6dd8cc52a10b6a3f2e0755b5f423621eee9ac0b1a66af4fcb11365"
+ },
+ "data_kasi/g02/mask.npy": {
+  "dtype": "|b1",
+  "shape": [
+   144,
+   144
+  ],
+  "sha256": "88aad8e1641f82eeef9e3a1e7ccf56feb01d850b5b90ca63f4b8dcbce3e0e9dc"
+ },
+ "data_kasi/g02/raw_cam.npy": {
+  "dtype": "<f4",
+  "shape": [
+   10000,
+   144,
+   144
+  ],
+  "sha256": "bf6e68a5432a48036fedefa09c58b63212ec86b38267ea6116218bef0f121f19"
+ },
+ "data_kasi/g02/raw_mir.npy": {
+  "dtype": "<f4",
+  "shape": [
+   10000,
+   144,
+   144
+  ],
+  "sha256": "ab99ea7bc8ef66ffa82f88fd7d385fff3cb9ca0511781b6576944b5e28d11a95"
+ },
+ "data_kasi/g02/source_index.npy": {
+  "dtype": "<i8",
+  "shape": [
+   10000
+  ],
+  "sha256": "a705623d3c786fc141ac0d81a2453faf2dc4c1b7a85eb4e075a9a73d8f55f4a1"
+ },
+ "data_kasi/g03/coeffs_kasi_opd_m.npy": {
+  "dtype": "<f8",
+  "shape": [
+   8000,
+   30
+  ],
+  "sha256": "6ac5180f4d0a92da653ae9eb866614456b6fe13d7ab96274fab082125fe5d3e9"
+ },
+ "data_kasi/g03/mask.npy": {
+  "dtype": "|b1",
+  "shape": [
+   144,
+   144
+  ],
+  "sha256": "88aad8e1641f82eeef9e3a1e7ccf56feb01d850b5b90ca63f4b8dcbce3e0e9dc"
+ },
+ "data_kasi/g03/raw_cam.npy": {
+  "dtype": "<f4",
+  "shape": [
+   8000,
+   144,
+   144
+  ],
+  "sha256": "4f43e9129a068ad6414f15d759e167108b23f878b21aad13cfa53fa776840330"
+ },
+ "data_kasi/g03/raw_mir.npy": {
+  "dtype": "<f4",
+  "shape": [
+   8000,
+   144,
+   144
+  ],
+  "sha256": "3e285e4b7de3b6db5d91772da8565d6e86ad9d569818f624c99d413d7825444f"
+ },
+ "data_kasi/g03/source_index.npy": {
+  "dtype": "<i8",
+  "shape": [
+   8000
+  ],
+  "sha256": "6ce441845b5c93708c2fdf089a5a4b2d7129077193d6000c1bfae1798b876f39"
+ },
+ "data_kasi/g04/coeffs_kasi_opd_m.npy": {
+  "dtype": "<f8",
+  "shape": [
+   20000,
+   30
+  ],
+  "sha256": "bbdce7a854c9010993fae5107b385bc45b659864a755b9606b89f3c5d8e467f3"
+ },
+ "data_kasi/g04/mask.npy": {
+  "dtype": "|b1",
+  "shape": [
+   144,
+   144
+  ],
+  "sha256": "88aad8e1641f82eeef9e3a1e7ccf56feb01d850b5b90ca63f4b8dcbce3e0e9dc"
+ },
+ "data_kasi/g04/raw_cam.npy": {
+  "dtype": "<f4",
+  "shape": [
+   20000,
+   144,
+   144
+  ],
+  "sha256": "6275f288c74a700d6a8b0039ca090602c811f3b4f3a940894fd14436c827a3c2"
+ },
+ "data_kasi/g04/raw_mir.npy": {
+  "dtype": "<f4",
+  "shape": [
+   20000,
+   144,
+   144
+  ],
+  "sha256": "4800b5f5592fa436f313e5b660f62de989a052a0be88e858162838259d19f943"
+ },
+ "data_kasi/g04/source_index.npy": {
+  "dtype": "<i8",
+  "shape": [
+   20000
+  ],
+  "sha256": "6677ab114b618aea392efcc42d0bbb442ffae3f8d7ddd69f0d17c29e65a7b9d5"
+ },
+ "data_kasi/g05/coeffs_kasi_opd_m.npy": {
+  "dtype": "<f8",
+  "shape": [
+   2000,
+   30
+  ],
+  "sha256": "3e6588454aaae7c8d5d9a3fc6779d3dd06dbc9036deddf6d560dc02a1b5a3d27"
+ },
+ "data_kasi/g05/mask.npy": {
+  "dtype": "|b1",
+  "shape": [
+   144,
+   144
+  ],
+  "sha256": "88aad8e1641f82eeef9e3a1e7ccf56feb01d850b5b90ca63f4b8dcbce3e0e9dc"
+ },
+ "data_kasi/g05/raw_cam.npy": {
+  "dtype": "<f4",
+  "shape": [
+   2000,
+   144,
+   144
+  ],
+  "sha256": "cf3b8f42994eae84bcda5223c0680111efadd7ff213baa9d8e095a8264ae6580"
+ },
+ "data_kasi/g05/raw_mir.npy": {
+  "dtype": "<f4",
+  "shape": [
+   2000,
+   144,
+   144
+  ],
+  "sha256": "7d94b89d6c90ee7f1fcccf1eb44601ceda0cfadd94b8321d079908bc0d634086"
+ },
+ "data_kasi/g05/source_index.npy": {
+  "dtype": "<i8",
+  "shape": [
+   2000
+  ],
+  "sha256": "f6f2fe6d90d50a55a3da6ea30fcae8f6e5b2b53234fcc160435ac5652f480271"
+ },
+ "data_kasi/t3_144/coeffs_kasi_opd_m.npy": {
+  "dtype": "<f8",
+  "shape": [
+   2000,
+   30
+  ],
+  "sha256": "784fd593bd7df583bc7a47792ad58d2e6103c6b27098e750b6fefb0219528d6d"
+ },
+ "data_kasi/t3_144/mask.npy": {
+  "dtype": "|b1",
+  "shape": [
+   144,
+   144
+  ],
+  "sha256": "88aad8e1641f82eeef9e3a1e7ccf56feb01d850b5b90ca63f4b8dcbce3e0e9dc"
+ },
+ "data_kasi/t3_144/raw_cam.npy": {
+  "dtype": "<f4",
+  "shape": [
+   2000,
+   144,
+   144
+  ],
+  "sha256": "5da63c31ab38617071dd01b149e87e322aa0c9788a6a449e866082c0be5e12e5"
+ },
+ "data_kasi/t3_144/raw_mir.npy": {
+  "dtype": "<f4",
+  "shape": [
+   2000,
+   144,
+   144
+  ],
+  "sha256": "c26da261cc54a7435fcf0ef67b7eaa8288831826622061a786c99d56ca625cde"
+ },
+ "data_kasi/t3_144/source_index.npy": {
+  "dtype": "<i8",
+  "shape": [
+   2000
+  ],
+  "sha256": "f6f2fe6d90d50a55a3da6ea30fcae8f6e5b2b53234fcc160435ac5652f480271"
+ },
+ "data_kasi/t3_180/coeffs_kasi_opd_m.npy": {
+  "dtype": "<f8",
+  "shape": [
+   2000,
+   30
+  ],
+  "sha256": "784fd593bd7df583bc7a47792ad58d2e6103c6b27098e750b6fefb0219528d6d"
+ },
+ "data_kasi/t3_180/mask.npy": {
+  "dtype": "|b1",
+  "shape": [
+   180,
+   180
+  ],
+  "sha256": "227bdefbd160349e0bc4f21b5f3a5ddd836388be42e5f4fb2339683a02df256f"
+ },
+ "data_kasi/t3_180/raw_cam.npy": {
+  "dtype": "<f4",
+  "shape": [
+   2000,
+   180,
+   180
+  ],
+  "sha256": "721ff147aa97f484e044534908b4937a158cc874ab44579236968f895059e683"
+ },
+ "data_kasi/t3_180/raw_mir.npy": {
+  "dtype": "<f4",
+  "shape": [
+   2000,
+   180,
+   180
+  ],
+  "sha256": "538b7ca0ac99a2ed70057fbb597ccc4a301414432c071a9cdd1394908733c550"
+ },
+ "data_kasi/t3_180/source_index.npy": {
+  "dtype": "<i8",
+  "shape": [
+   2000
+  ],
+  "sha256": "f6f2fe6d90d50a55a3da6ea30fcae8f6e5b2b53234fcc160435ac5652f480271"
+ }
+}

@@ -1,0 +1,84 @@
+# base config -- the defaults every experiments.csv row inherits.
+# An empty CSV cell falls back to the value here. Derived from the reference
+# reference pipeline's config.yaml (not shipped), with the encoder_type key bug
+# fixed and the new modular-component keys added.
+
+# ---- data (prepared by prepare_data.py; paths are relative to the repository root) ----
+data_dir: data/primary
+cam_file: raw_cam.npy
+mir_file: raw_mir.npy
+mask_file: mask.npy          # valid-pixel mask used for sweep metrics
+mmap: true                   # memory-map the big .npy arrays (lazy per-item indexing)
+
+# ---- spatial padding ----
+# Native data is 180x180, but smp MAnet / Unet++ require H,W divisible by 32.
+# Pad input AND target up to the next multiple (180 -> 192) with reflect padding,
+# which keeps the central 180x180 pixels (and their photon-noise statistics)
+# exact. Metrics are computed on the cropped 180x180 valid region in evaluate.py,
+# so all architectures (unet/unet++/manet) compare on identical input. Set
+# pad_to_multiple empty/1 to disable (plain unet works on 180 natively).
+pad_to_multiple: 32
+pad_mode: reflect            # reflect | edge | symmetric | constant
+
+# ---- split / reproducibility ----
+seed: 42
+# k-fold cross-validation. n_folds > 1 => each condition runs once per fold
+# (folds REPLACE repeats); the data is shuffled once with `seed` and partitioned
+# into k disjoint folds, so every sample is validated in exactly one fold. The
+# per-condition leaderboard then reports mean +/- std across the k folds.
+# Set n_folds: 1 to disable k-fold and use a single hold-out split (train_ratio)
+# with `repeats` random-seed repetitions instead.
+n_folds: 5
+train_ratio: 0.9             # used only when n_folds == 1 (single hold-out split)
+
+# ---- dataloader ----
+batch_size: 64
+num_workers: 4
+
+# ---- swappable components (resolved via the registries) ----
+model: unet_smp              # MODEL_REGISTRY key (unet_smp -> reference build_unet)
+litmodule: default           # default = reference LitCamMirUNet; bench = registry-driven
+noise_model: photon          # NOISE_REGISTRY key (photon | none | gaussian | ...)
+input_transform: log1p_div10 # INPUT_TF_REGISTRY key
+target_transform: div        # TARGET_TF_REGISTRY key (mir / target_divisor)
+
+# ---- model (smp Unet/Unet++/MAnet via build_unet) ----
+encoder_type: manet          # unet | unet++ | manet   (FIXED: reference used 'encoder_types')
+encoder_name: tu-efficientnetv2_m
+encoder_weights: none        # none -> random init; or 'imagenet'
+
+# ---- loss & metrics ----
+loss: mse                    # mse | l1
+val_metric_divisor: 2.0e-7   # scales val RMSE / sweep *_scaled metrics back to physical units
+
+# ---- optimization ----
+lr: 0.001
+weight_decay: 0.0001
+max_epochs: 500
+precision: 16-mixed
+gradient_clip_val: 1.0       # clip grad norm (stabilizes fp16; no-op below threshold). 0/empty disables
+early_stop_patience: 10
+
+# ---- photon-noise / sweep range ----
+min_sm: 3.0                  # min stellar magnitude (brighter)
+max_sm: 10.0                 # max stellar magnitude (fainter, noisier)
+sm_step: 0.1                 # sweep grid step (evaluation)
+
+# ---- checkpointing ----
+checkpoint_save_top_k: 3
+checkpoint_save_last: false
+
+# ---- output ----
+output_dir: outputs          # (orchestrator overrides per-run dir under results/)
+output_versioned: true
+gpus: null                   # orchestrator pins one GPU per run via CUDA_VISIBLE_DEVICES
+
+# ---- Zernike / masked-loss / dual-metric (2026-07) ----
+mask_erode_px: 0          # ad-hoc single-mask override; eval ALSO always emits the 1px-eroded column
+loss_mask: false          # train the criterion only over the (eroded) pupil; needs litmodule=bench/zernike
+loss_mask_erode_px: 1
+zernike_jmin: 4           # Noll j range (this DM = 4..36)
+zernike_jmax: 36
+zernike_erode_px: 1       # pupil erosion for GT-coefficient fitting
+lambda_coeff: 1.0         # joint composite loss: coefficient MSE weight
+lambda_cons: 0.1          # joint composite loss: expand(coeffs)-vs-map consistency weight

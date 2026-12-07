@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "darkhole-wfe-estimation: code for 'Deep-learning wavefront estimation in photon-limited coronagraphic imaging'"
+license: Apache-2.0
+repository-code: "https://github.com/merchen911/darkhole-wfe-estimation"
+authors:
+  - family-names: Jo
+    given-names: Wonkeun
+    affiliation: Korea Astronomy and Space Science Institute
+  - family-names: Lee
+    given-names: Jiwoo
+    affiliation: Korea Astronomy and Space Science Institute
+  - family-names: Baek
+    given-names: Ji-Hye
+    affiliation: Korea Astronomy and Space Science Institute
+  - family-names: Ahn
+    given-names: Kyohoon
+    affiliation: Korea Astronomy and Space Science Institute
+preferred-citation:
+  type: article
+  title: "Deep-learning wavefront estimation in photon-limited coronagraphic imaging: effect of fitting to the photon flux on the comparison with linear reconstruction"
+  authors:
+    - family-names: Jo
+      given-names: Wonkeun
+    - family-names: Lee
+      given-names: Jiwoo
+    - family-names: Baek
+      given-names: Ji-Hye
+    - family-names: Ahn
+      given-names: Kyohoon
+  journal: "Scientific Reports"
+  year: 2026
+  notes: "Submitted; volume, article number and DOI to be added on publication."

@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+# virtual environments
+.venv/
+venv/
+# datasets and the arrays prepare_data.py derives from them (released separately)
+data/
+data_kasi/
+# everything the training and analysis commands write (this repository holds code only)
+results/*
+!results/.gitkeep
+lightning_logs/
+*.ckpt
+*.lock
