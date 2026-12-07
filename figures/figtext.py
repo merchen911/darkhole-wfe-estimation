@@ -48,6 +48,7 @@ def register():
 
 def apply_rc():
     mpl.rcParams.update({
+        "pdf.fonttype": 42,                     # TrueType in the PDFs: text stays text and the font is embedded
         "font.family": "sans-serif", "font.sans-serif": [FAMILY, "DejaVu Sans"],
         "mathtext.fontset": "custom", "mathtext.rm": FAMILY, "mathtext.sf": FAMILY,
         "mathtext.it": f"{FAMILY}:italic", "mathtext.bf": f"{FAMILY}:bold", "mathtext.cal": f"{FAMILY}:italic",
@@ -154,6 +155,10 @@ def _savefig(self, *args, **kwargs):
             break
         self._figtext_drawn_pt = drawn * SHOWN_PT / shown
     audit(self, args[0])
+    # 2026-12-08: every PNG also gets a vector PDF of the same figure, same bounding box (LaTeX uses the PDF; the
+    # journal asks for graphs in vector form). Images inside a figure (imshow) stay raster at the PNG's dpi.
+    pdf_kwargs = {k: v for k, v in kwargs.items() if k != "format"}
+    _orig_savefig(self, str(Path(args[0]).with_suffix(".pdf")), *args[1:], **pdf_kwargs)
     return out
 
 

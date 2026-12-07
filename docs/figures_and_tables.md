@@ -6,6 +6,8 @@
 This page maps every figure and table of the paper to the command that makes it, the files it reads and writes, and
 the trained networks it needs. The analyses that write its inputs are the numbered steps of
 [docs/reproduce.md](reproduce.md#order-of-the-analyses). The terms are defined in the [README](../README.md#terms).
+Every figure script and notebook writes a PNG and, next to it, a vector PDF of the same figure (same name,
+`.pdf`); the paper uses the PDFs.
 
 On this page:
 
