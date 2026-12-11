@@ -185,7 +185,7 @@ def plot(lin, rng_net, fm, rows, R_prior):
     ax.axhline(1.0, color=INK, ls="--", lw=0.9, zorder=4)
     ax.set_ylim(0, 2.6)
     ax.set_ylabel("F-linear / F-network\n(coefficient space)")
-    fs.title(ax, "a", "matched ratio", pad=30)
+    fs.title(ax, "a", "error ratio, coefficient space", pad=30)   # coefficient-space ratios; the matched ratio of Table 1 is a map-space ratio
     ax.legend(handles=[Patch(facecolor=PLUM, edgecolor=PLUM, label="error ‖â − a‖"),
                        Patch(facecolor="white", edgecolor=PLUM, hatch="////",
                              label="angular error √(2(1 − cos θ))"),

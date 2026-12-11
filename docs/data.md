@@ -18,9 +18,50 @@ On this page:
 
 ## Obtaining the data
 
-The datasets are not distributed with this repository. As the paper's Data availability statement says, they are
-available on reasonable request from the corresponding author of the paper, Kyohoon Ahn (Korea Astronomy and Space
-Science Institute). They are not covered by the licence of this repository.
+The data are published on Zenodo under the Creative Commons Attribution 4.0 licence, in three records. They are not
+covered by the licence of this repository.
+
+| Record | DOI | Content | Size |
+|---|---|---|---|
+| Primary dataset | [10.5281/zenodo.25037674](https://doi.org/10.5281/zenodo.25037674) | the two FITS cubes | 2.6 GB |
+| Secondary dataset | [10.5281/zenodo.25038744](https://doi.org/10.5281/zenodo.25038744) | groups 00, 01 and 05 of the secondary dataset and the test set, as tar parts, and the delivery's top-level files | 15.7 GB |
+| Frames of the amplitude comparison | [10.5281/zenodo.25038746](https://doi.org/10.5281/zenodo.25038746) | groups 02, 03 and 04 of the secondary dataset, as tar parts | 26.3 GB |
+
+Each record has a README that lists its files, and a `SHA256SUMS` file. The groups are split into tar parts of about
+1 GB (`<group>_part01.tar`, `<group>_part02.tar`, ...). Each part holds whole files of one group and extracts on its
+own, and together the parts restore the group's folder.
+
+Download every file of the three records, for example with this shell function, and check the checksums (Zenodo may
+refuse a request that names no client, hence `-A`):
+
+```bash
+download() {   # download <record id> <folder>
+  mkdir -p "$2" && curl -s -A darkhole-wfe-estimation "https://zenodo.org/api/records/$1" |
+    python -c "import json, sys; [print(f['links']['self']) for f in json.load(sys.stdin)['files']]" |
+    while read -r url; do name=${url%/content}; curl -L -A darkhole-wfe-estimation -o "$2/${name##*/}" "$url"; done
+}
+download 25037674 zenodo/primary
+download 25038744 zenodo/secondary
+download 25038746 zenodo/amplitude
+for d in zenodo/primary zenodo/secondary zenodo/amplitude; do (cd $d && sha256sum -c SHA256SUMS); done
+```
+
+Then put the files where the code expects them ([below](#where-to-put-the-files)):
+
+```bash
+mkdir -p data/primary data/secondary data/testset
+cp zenodo/primary/*.fits data/primary/
+for f in zenodo/secondary/*_part*.tar zenodo/amplitude/*_part*.tar; do
+  case $f in
+    */testset_*) tar -xf "$f" -C data/testset ;;
+    *)           tar -xf "$f" -C data/secondary ;;
+  esac
+done
+(cd zenodo/secondary && cp pupil_basis.fits baseline.fits references.fits jacobian.fits \
+   source_coefficients_opd_m.fits zernike_convention.csv manifest.json ../../data/secondary/)
+```
+
+The `zenodo/` folder can be deleted afterwards.
 
 ## The datasets and how they relate
 
@@ -64,12 +105,11 @@ data/
 │   ├── 03_rms_validation/      frames at eight fixed RMS levels (test frames of the amplitude comparison)
 │   ├── 04_rms_training/        the 0.625–160 nm frames
 │   ├── 05_new_20nm/            the independent set: 2,000 frames
-│   ├── baseline.fits  jacobian.fits  manifest.json  pupil_basis.fits  README.md
+│   ├── baseline.fits  jacobian.fits  manifest.json  pupil_basis.fits
 │   └── references.fits  source_coefficients_opd_m.fits  zernike_convention.csv
 └── testset/
     ├── 01_psf_180/01_psf_180/            the test set: 2,000 frames, 180 × 180 images
-    ├── 02_psf_144_crop/02_psf_144_crop/  their central 144 × 144 pixels
-    └── README.md
+    └── 02_psf_144_crop/02_psf_144_crop/  their central 144 × 144 pixels
 ```
 
 Each group folder of the secondary dataset and of the test set holds `samples_*.fits`, `coefficients_opd_m.fits` and

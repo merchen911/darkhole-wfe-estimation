@@ -312,7 +312,8 @@ def draw_schematic(ax):
     nb = [box(cols[0][0], yN, cols[0][1], h, "log(1 + $I$)/10", PLUM),
           box(cols[1][0], yN, cols[1][1], h, "U-Net++\nEfficientNetV2-S", PLUM, fc="#f5f3ff"),
           box(cols[2][0], yN, cols[2][1], h, "Dense WFE map\n(scored)", PLUM, lw=1.8),
-          box(cols[3][0], yN, cols[3][1], h, "33 Zernike\ncoefficients\n(not scored)", MUTED, ls="--", tc=MUTED)]
+          # the projection onto the coefficients is used only in the coefficient-space analyses (Fig. 3)
+          box(cols[3][0], yN, cols[3][1], h, "33 Zernike\ncoefficients\n(coefficient space)", MUTED, ls="--", tc=MUTED)]
     lb = [box(cols[0][0], yL, cols[0][1], h, r"$\sqrt{I}$", AMBER),
           box(cols[1][0], yL, cols[1][1], h, "PCA\n(rank chosen\nat each flux)" if V2 else "PCA\n(500 components)",
               AMBER, fc="#fffbeb"),

@@ -1,12 +1,12 @@
 #!/usr/bin/env python
 """Prepare the arrays the code reads from the data files of the paper.
 
-Run from the repository root, after placing the data files as described in README.md ("Data"):
+Run from the repository root, after placing the data files as described in docs/data.md ("Obtaining the data"):
 
     data/primary/    darkhole_psf_raw_cube_10000.fits, random_zernike_wfe_cube_10000.fits
     data/secondary/  the secondary dataset (00_gui_baseline_20nm/ ... 05_new_20nm/, baseline.fits, pupil_basis.fits,
-                     manifest.json, README.md, ...)
-    data/testset/    the test set (01_psf_180/01_psf_180/, 02_psf_144_crop/02_psf_144_crop/, README.md)
+                     manifest.json, ...)
+    data/testset/    the test set (01_psf_180/01_psf_180/, 02_psf_144_crop/02_psf_144_crop/)
 
     python -B prepare_data.py primary     # data/primary/{raw_cam,raw_mir,mask,sample_raw_cam,sample_raw_mir}.npy
     python -B prepare_data.py secondary   # data_kasi/{g00,g02,g03,g04,g05}/ (data_prep/build_kasi_g00.py)
@@ -64,7 +64,7 @@ def primary() -> None:
     for out, src in files.items():
         p = PRIMARY / src
         if not p.is_file():
-            raise SystemExit(f"missing {p}; see README.md, 'Data'")
+            raise SystemExit(f"missing {p}; see docs/data.md, 'Obtaining the data'")
         with fits.open(p, memmap=False) as h:
             a = np.asarray(h[0].data)
         if a.shape != (10000, 180, 180):

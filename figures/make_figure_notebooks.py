@@ -1056,10 +1056,11 @@ def cbar(im, a, label):
 
 im0 = ax[0, 0].imshow(meanpsf, norm=LogNorm(vmin=max(meanpsf[mask].min(), peak*1e-6), vmax=peak),
                       cmap="magma", origin="lower")
-# the pupil-plane valid-pupil mask, outlined on this focal-plane image FOR SCALE ONLY, as the S1 legend
-# says; it is not drawn on any other panel (2026-10-28)
-ax[0, 0].contour(mask, levels=[0.5], colors="cyan", linewidths=0.6)
-ax[0, 0].set_title("mean frame (log scale)\\nCyan: scoring mask, for scale", fontsize=FS)
+# the dark hole as dashed circles about the peak, as in Fig. 1b,c
+from matplotlib.patches import Circle
+for r_ in (r_in, r_out):
+    ax[0, 0].add_patch(Circle((cx, cy), r_, fill=False, ls="--", lw=0.7, color="white"))
+ax[0, 0].set_title(f"mean frame (log scale)\\ndashed: dark hole, {r_in}–{r_out} px", fontsize=FS)
 cbar(im0, ax[0, 0], "intensity [stored units]")
 
 ax[0, 1].semilogy(range(rmax), prof, lw=1.3, color=INK)
@@ -1082,9 +1083,9 @@ im1 = ax[2, 0].imshow(asym[PR, PC], cmap="RdBu_r", vmin=-amax, vmax=amax, origin
 ax[2, 0].set_title("$I(x) - I(-x)$", fontsize=FS)
 cbar(im1, ax[2, 0], "difference [stored units]")
 
-frac = np.where(mask, asym / np.where(sym == 0, np.nan, sym), np.nan)[PR, PC]
+frac = np.where((rad >= r_in) & (rad <= r_out), asym / np.where(sym == 0, np.nan, sym), np.nan)[PR, PC]   # inside the dark hole
 im2 = ax[2, 1].imshow(frac, cmap="RdBu_r", vmin=-0.5, vmax=0.5, origin="lower", extent=EXT)
-ax[2, 1].set_title("local asymmetry fraction (inside mask)", fontsize=FS)
+ax[2, 1].set_title("local asymmetry fraction (dark hole)", fontsize=FS)
 cbar(im2, ax[2, 1], "fraction")
 
 for a in ax.ravel():

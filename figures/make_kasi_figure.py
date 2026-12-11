@@ -114,7 +114,7 @@ def main():
     ax[0].set_xscale("log"); ax[0].invert_xaxis()
     ax[0].set_xlabel("photons per frame (fainter →)")
     ax[0].set_ylabel("F-linear / network RMSE\n(> 1: network better)")
-    ax[0].set_ylim(0.55, 2.45)
+    ax[0].set_ylim(0.45, 2.45)   # low enough for the m = 3 points (0.51, 0.54)
     fs.title(ax[0], "a", "R-network crosses F-linear; F-networks stay level or ahead" if V
              else "R-network crosses F-linear; F-networks do not", pad=30)
     l1 = ax[0].legend(handles=lines, loc="upper left", title="÷ R-network",

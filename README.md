@@ -26,8 +26,10 @@ frames it is scored on (F-network, F-linear) or once over the whole range (R-net
 
 - **Here: the code.** The training harness, the linear reconstructor, the analysis scripts, the figure scripts and
   notebooks, and the tests.
-- **Not here: the datasets.** They are available on reasonable request from the corresponding author of the paper,
-  Kyohoon Ahn ([docs/data.md](docs/data.md#obtaining-the-data)).
+- **Not here: the datasets.** They are published on Zenodo in three records: the primary dataset
+  (https://doi.org/10.5281/zenodo.25037674); the secondary dataset with its independent set and test set, and the
+  response images (https://doi.org/10.5281/zenodo.25038744); and the 10–40 nm frames, the frames at eight RMS levels
+  and the 0.625–160 nm frames (https://doi.org/10.5281/zenodo.25038746); see [docs/data.md](docs/data.md#obtaining-the-data).
 - **Not here: trained network weights.** Every result that needs a network requires training it again
   ([docs/training.md](docs/training.md)).
 - **Not here: result files.** `results/` holds only `.gitkeep`. The training and analysis commands write into it, and
@@ -53,8 +55,8 @@ pip install -r requirements.txt
 
 ### 2. Data
 
-Place the data files under `data/primary/`, `data/secondary/` and `data/testset/` as shown in
-[docs/data.md](docs/data.md#where-to-put-the-files), then convert them into the arrays the code reads:
+Download the three Zenodo records and put their files under `data/primary/`, `data/secondary/` and `data/testset/`
+([docs/data.md](docs/data.md#obtaining-the-data) gives the commands), then convert them into the arrays the code reads:
 
 ```bash
 python -B prepare_data.py all      # primary, secondary, testset, then check against data_prep/data_checksums.json
